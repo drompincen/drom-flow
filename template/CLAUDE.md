@@ -133,6 +133,7 @@ Use these agent profiles when the task calls for a specialized role.
 - `/architect` — System design and architecture decisions
 - `/orchestrator` — Design and run closed-loop pipelines
 - `/ascii-architect` — Convert thoughts, architectures, and processes into ASCII art diagrams
+- `/intuitive-ui` — Review, repair, and create UIs using task clarity, design-system consistency, and evidence-based usability checks
 - `/api-expert` — Contract-first REST API design and implementation (OpenAPI 3.1, Spring Boot, security, rate limiting)
 - `/dynamodb-architect` — DynamoDB data modelling, key and index design, capacity and cost, and migration paths for changes that cannot be made in place
 - `/reladomo-expert` — Reladomo object model XML, bitemporal row-set semantics, finder API, transactions, and the persistence SPI

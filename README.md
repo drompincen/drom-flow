@@ -320,6 +320,7 @@ Invoke with slash commands to get specialized behavior.
 | `/architect` | System design and architecture decisions |
 | `/orchestrator` | Design and run closed-loop pipelines |
 | `/ascii-architect` | Convert thoughts, architectures, and processes into ASCII art diagrams |
+| `/intuitive-ui` | Review screenshots/code, repair usability issues, and create UIs with task and design-system checks |
 | `/api-expert` | Contract-first REST APIs (OpenAPI 3.1, Spring Boot, security, rate limiting) |
 | `/grok-fleet` | Fan out parallel grok CLI sub-agents from WSL — filesystem progress, monitoring, stop control |
 | `/df-research` | Deep research on the grok fleet — sweep, contradiction audit, adversarial critics, cite-check gate |

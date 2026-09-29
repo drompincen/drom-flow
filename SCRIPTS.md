@@ -671,6 +671,7 @@ MANAGED_DIRS=(
   "drom-plans"
   ".claude/skills/accessibility/references"
   ".claude/skills/core-web-vitals/references"
+  ".claude/skills/intuitive-ui/references"
   ".claude/skills/web-quality-audit/scripts"
   ".claude/skills/customer-journey-map/examples"
   ".claude/skills/discovery-process/examples"
@@ -699,6 +700,7 @@ MANAGED_DIRS=(
   ".claude/skills/discovery-process"
   ".claude/skills/epic-breakdown-advisor"
   ".claude/skills/implementer"
+  ".claude/skills/intuitive-ui"
   ".claude/skills/jobs-to-be-done"
   ".claude/skills/orchestrator"
   ".claude/skills/performance"
@@ -3470,7 +3472,7 @@ def fm(p):
 
 GROUPS=[('Engineering',['planner','implementer','reviewer','debugger','refactorer','architect','orchestrator','api-expert','ascii-architect']),
         ('Grok & research',['grok-fleet','df-research']),
-        ('Web quality',['web-quality-audit','accessibility','seo','performance','core-web-vitals','best-practices']),
+        ('Web quality',['intuitive-ui','web-quality-audit','accessibility','seo','performance','core-web-vitals','best-practices']),
         ('Product management',['discovery-process','problem-statement','jobs-to-be-done','customer-journey-map','user-story-mapping','epic-breakdown-advisor','user-story','user-story-splitting','prd-development','roadmap-planning','prioritization-advisor']),
         ('JavaDucker (optional)',['add-javaducker','remove-javaducker'])]
 
@@ -3480,7 +3482,8 @@ for base in ('.claude/skills','template/.claude/skills'):
     for d in sorted(glob.glob(os.path.join(R,base,'*'))):
         if not os.path.isdir(d): continue
         n=os.path.basename(d)
-        f=os.path.join(d,f'{n}.md')
+        f=os.path.join(d,'SKILL.md')
+        if not os.path.exists(f): f=os.path.join(d,f'{n}.md')
         if not os.path.exists(f): continue
         e=sk.setdefault(n,{'name':n,'desc':'','repo':False,'tpl':False})
         e['desc']=e['desc'] or fm(f).get('description','')
@@ -3583,7 +3586,7 @@ import os,glob,re,sys
 R=sys.argv[1]
 sk={os.path.basename(d) for b in ('.claude/skills','template/.claude/skills')
     for d in glob.glob(os.path.join(R,b,'*')) if os.path.isdir(d)
-    and os.path.exists(os.path.join(d,os.path.basename(d)+'.md'))}
+    and any(os.path.exists(os.path.join(d,n)) for n in ('SKILL.md',os.path.basename(d)+'.md'))}
 doc=open(os.path.join(R,'docs','skills.md'),encoding='utf-8',errors='replace').read()
 msk=[s for s in sk if f'`/{s}`' not in doc]
 sc={os.path.basename(f) for f in glob.glob(os.path.join(R,'scripts','*.sh'))}

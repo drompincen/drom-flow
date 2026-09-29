@@ -5,7 +5,7 @@ nav_order: 4
 
 # Skills
 
-**31 skills.** Invoke with `/<name>`. Generated from skill frontmatter — this page cannot drift.
+**38 skills.** Invoke with `/<name>`. Generated from skill frontmatter — this page cannot drift.
 
 ## Engineering
 
@@ -32,6 +32,7 @@ nav_order: 4
 
 | Skill | Ships to host projects | What it does |
 |---|---|---|
+| `/intuitive-ui` | yes | "Evaluate, repair, and create intuitive user interfaces from screenshots (PNG/SVG), HTML/CSS, or JS/React code. Use for UI critiques, usability reviews, confusing flows, visual hierarchy, design-system consistency, and building or improving screens. Produces evidence-based findings and implements requested fixes with responsive and interaction checks. Use broader accessibility or performance audits when those are the sole task." |
 | `/web-quality-audit` | yes | Comprehensive web quality audit covering performance, accessibility, SEO, and best practices. Use when asked to "audit my site", "review web quality", "run lighthouse audit", "check page quality", or "optimize my website". |
 | `/accessibility` | yes | Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to "improve accessibility", "a11y audit", "WCAG compliance", "screen reader support", "keyboard navigation", or "make accessible". |
 | `/seo` | yes | Optimize for search engine visibility and ranking. Use when asked to "improve SEO", "optimize for search", "fix meta tags", "add structured data", "sitemap optimization", or "search engine optimization". |
@@ -66,5 +67,10 @@ nav_order: 4
 
 | Skill | Ships | What it does |
 |---|---|---|
+| `/ddb-expert` | yes | This skill implements, reviews, tests, and troubleshoots Java 11 DynamoDB application code using AWS SDK for Java 2.x clients, including client and HTTP configuration, retries, batches, transactions, conditional writes, expressions, pagination, type conversion, DynamoDBLocal, and runtime observability; invoke it when the table model is already decided and the work is in or below `software.amazon.awssdk.services.dynamodb`. |
 | `/dynamodb-architect` | yes | Design, review, refactor and debug DynamoDB data layers — access patterns first, key and index design, capacity and cost, and the migration paths for changes that cannot be made in place. Use whenever work touches a DynamoDB table, schema, GSI, or a throttling or cost problem. |
 | `/enterprise-form-architect` | yes | Design, build, review and debug long corporate data-entry forms in React — section architecture, render isolation at 100+ fields, validation timing, draft autosave and resume, server error mapping, and the accessibility a compliance review will ask for. Use whenever work touches a multi-section form, an intake or application form, a form that is slow to type in, or a form losing user data. |
+| `/java-expert` | yes | This skill is invoked when designing, implementing, reviewing, debugging, benchmarking, or modernizing production Java that must remain runnable and API-compatible with Java 11 while developers build or test with newer JDKs. |
+| `/reladomo-expert` | yes | This skill guides design, implementation, review, debugging, and testing of Goldman Sachs Reladomo (formerly Mithra) Java ORM models, generated classes, runtime configuration, bitemporal behavior, finder queries, transactions, caches, and custom persistence SPI implementations; invoke it whenever work touches a `*MithraObject.xml`, `MithraRuntime` XML, dated object operation, Reladomo finder/list API, `MithraTestResource`, or non-SQL persister. |
+| `/tdd` | yes | Enforces genuine test-driven development for Java engineering work with JUnit 5 and AssertJ; invoke this skill whenever an agent adds or changes production behaviour, fixes a defect, refactors implementation, replaces a backend, characterises legacy code, or reviews whether a change was actually developed test-first. |
+| `/writing-style` | yes | "Remove AI slop from drafts: empty filler, canned rhetoric, inflated wording, repetitive structure, and fake warmth, while preserving substantive meaning. Use for remove AI slop, de-AI this, make this sound natural, humanize this draft, or write like me. Optionally extract a reusable writer-style profile from samples and apply it during cleanup. No samples are needed for slop removal; style matching needs samples or a profile." |

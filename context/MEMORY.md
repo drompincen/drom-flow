@@ -14,6 +14,14 @@
 
 ## Session Log
 
+## Intuitive UI skill (2026-09-29)
+
+- Added `/intuitive-ui` for Claude Code review, repair, and creation from images or frontend code, mirrored under `template/.claude/skills/` for host deployment.
+- The rules distinguish accessibility requirements, project constraints, and contextual UX heuristics; screenshot-only findings retain evidence limits.
+- Installer discovery already copies all template files and protects host skill edits by hash. Added empty-directory cleanup for this skill on uninstall.
+- Updated documentation generation/verification to recognize `SKILL.md` as well as legacy named entrypoints; refreshed the catalog and skill listings.
+- Verified isolated host install, update, read-only preview, customization preservation, and uninstall; validated skill frontmatter, reference links, report JSON, template parity, shell syntax, and catalog coverage. No live host project was changed.
+
 ## Grok Sub-Agent Fleet — closed loop (2026-08-01)
 
 Built `scripts/grok-fleet.sh` + `scripts/grok-verify.sh`: fan out work to **grok CLI** sub-agents

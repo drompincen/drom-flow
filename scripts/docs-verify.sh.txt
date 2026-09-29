@@ -33,7 +33,7 @@ import os,glob,re,sys
 R=sys.argv[1]
 sk={os.path.basename(d) for b in ('.claude/skills','template/.claude/skills')
     for d in glob.glob(os.path.join(R,b,'*')) if os.path.isdir(d)
-    and os.path.exists(os.path.join(d,os.path.basename(d)+'.md'))}
+    and any(os.path.exists(os.path.join(d,n)) for n in ('SKILL.md',os.path.basename(d)+'.md'))}
 doc=open(os.path.join(R,'docs','skills.md'),encoding='utf-8',errors='replace').read()
 msk=[s for s in sk if f'`/{s}`' not in doc]
 def names(d):

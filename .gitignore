@@ -7,14 +7,14 @@
 *.jpg
 *.jpeg
 *.gif
-# Every shell asset is stored as text (*.sh.txt) and materialised by init. The generated *.sh
-# files are therefore build output and never belong in git.
+# No scripts in git. They live as code blocks in script-instructions/*.md and are generated locally
+# with `java scripts/GenerateScripts.java` (see start-here.md); the generated files are build output.
 *.sh
 *.bat
+*.cmd
+*.ps1
 .claude/df/repo-intel/run
-# ...except the bash test corpus, which is data: the extractor is being tested precisely on its
-# ability to recognise .sh files, so these must exist with that extension.
-!tests/repo-intel/fixtures/**/*.sh
+template/.claude/df/repo-intel/run
 setup-backup/
 reports/grok-*.json
 reports/grok-*.md

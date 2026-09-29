@@ -14,6 +14,17 @@
 
 ## Session Log
 
+## Scripts as markdown code blocks (2026-09-29)
+
+- All 59 script files (44 sources: `init.sh`, `scripts/`, `template/` hooks and scripts, the repo-intel
+  `run` launcher, the bash test fixtures) moved from `*.sh.txt`/`.sh` into `script-instructions/*.md`;
+  `scripts/GenerateScripts.java` generates them. Same scheme as code-helper and reladynamo.
+- Round trip verified byte-identical for all 59 via Java and via the no-JDK awk fallback.
+- `init.sh` regenerates stale scripts and re-execs itself; refuses when never generated; rewrites
+  `init.sh.txt` references in a host CLAUDE.md on `--update`.
+- Gates: install 6/6, docs 10/10, codex text_at_rest PASS, repo-intel correctness PASS (unchanged numbers).
+- `template/scripts/grok-fleet.sh` still lags `scripts/grok-fleet.sh` (no GROK_DISABLE) — pre-existing, kept as-is.
+
 ## Intuitive UI skill (2026-09-29)
 
 - Added `/intuitive-ui` for Claude Code review, repair, and creation from images or frontend code, mirrored under `template/.claude/skills/` for host deployment.
@@ -65,8 +76,8 @@ surfaced as a silent exit 144. Removed: `stop --all` now kills only tracked PIDs
   be *synchronous at launch* — the watchdog alone races with the concurrency gate.
 - Two bugs found by testing: stopping an agent erased its cost (under-reporting the total the guard relies
   on), and the gate counted the watchdog as an agent job (shrinking parallelism by one). Both fixed.
-- `*.sh` is gitignored repo-wide — **SCRIPTS.md is the real distribution mechanism**. Any script change must
-  be re-embedded there (including `init.sh`), or ZIP users regenerate stale scripts. Round-trip verified.
+- `*.sh` is gitignored repo-wide. (Superseded 2026-09-29: scripts now live in `script-instructions/*.md`;
+  SCRIPTS.md was removed.)
 
 ## Token economy — minimize Claude, maximize grok (2026-08-01, v0.7.0)
 

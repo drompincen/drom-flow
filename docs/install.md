@@ -5,18 +5,20 @@ nav_order: 9
 
 # Install, update, uninstall
 
-## Why scripts ship as text
+## Why scripts ship as markdown
 
 GitHub routes ZIP downloads through `codeload.github.com` when a repo contains `.sh` files, which some
-corporate firewalls block. So **`*.sh` is gitignored** and every script's full source lives in
-[`SCRIPTS.md`](https://github.com/drompincen/drom-flow/blob/main/SCRIPTS.md). Generate them once:
+corporate firewalls block. So the repository tracks **no scripts**: every one, `init.sh` included,
+is a code block in
+[`script-instructions/*.md`](https://github.com/drompincen/drom-flow/tree/main/script-instructions),
+and `*.sh` is gitignored. Generate them once:
 
 ```bash
-claude "Read start-here.md and follow the setup instructions"
+java scripts/GenerateScripts.java
 ```
 
-`SCRIPTS.md` is the real distribution channel — a script change that isn't re-embedded there never
-reaches anyone.
+No JDK? [`start-here.md`](https://github.com/drompincen/drom-flow/blob/main/start-here.md) has an awk
+alternative. After a `git pull`, `init.sh` regenerates stale scripts itself when `java` is available.
 
 ## Install / update / uninstall
 
@@ -31,13 +33,11 @@ your own skills and any you edited in place.
 This applies to `.claude/skills/` only. Hooks, scripts and the engine still update in place with a
 backup, because freezing those on a local edit would silently deny you every future fix.
 
-Shell assets ship as **text** (`*.sh.txt`) so ZIP downloads and corporate mail/proxy filters cannot strip them; `init` materialises runnable `*.sh` on install and update.
-
 ```bash
-bash /path/to/drom-flow/init.sh.txt              # install into the current project
-bash /path/to/drom-flow/init.sh.txt --check .    # dry run
-bash /path/to/drom-flow/init.sh.txt --update .   # upgrade
-bash /path/to/drom-flow/init.sh.txt --uninstall .
+bash /path/to/drom-flow/init.sh              # install into the current project
+bash /path/to/drom-flow/init.sh --check .    # dry run
+bash /path/to/drom-flow/init.sh --update .   # upgrade
+bash /path/to/drom-flow/init.sh --uninstall .
 ```
 
 **Never overwritten:** `CLAUDE.md`, `context/MEMORY.md`, `context/DECISIONS.md`,

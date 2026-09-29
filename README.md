@@ -41,30 +41,28 @@ In a QA pipeline for BPMN process diagrams, drom-flow's closed-loop workflow too
 
 ## Install
 
-Shell assets ship as **text** (`*.sh.txt`) so ZIP downloads and corporate mail/proxy filters cannot strip them; `init` materialises runnable `*.sh` on install and update.
+The repository ships **no scripts**: every one, `init.sh` included, lives as a code block in `script-instructions/*.md`, so ZIP downloads and corporate mail/proxy filters cannot strip them. The runnable files are generated locally and gitignored.
 
 ### Step 1: Generate scripts (required once after download)
 
-Scripts are distributed as text in `SCRIPTS.md` to keep ZIP downloads firewall-friendly. Generate them first:
-
-```
-claude "Read start-here.md and follow the setup instructions"
+```bash
+java scripts/GenerateScripts.java
 ```
 
-Or copy them manually -- see `start-here.md` for details.
+No JDK? See `start-here.md` for the awk alternative, or run `claude "Read start-here.md and follow the setup instructions"`.
 
 ### Step 2: Install into your project
 
 Run from your project root:
 
 ```bash
-bash /path/to/drom-flow/init.sh.txt
+bash /path/to/drom-flow/init.sh
 ```
 
 Or specify a target directory:
 
 ```bash
-bash /path/to/drom-flow/init.sh.txt /path/to/my-project
+bash /path/to/drom-flow/init.sh /path/to/my-project
 ```
 
 Files that already exist won't be overwritten. Safe to re-run.
@@ -95,14 +93,14 @@ backup, because freezing those on a local edit would silently deny you every fut
 
 When drom-flow has a new version, update your projects without losing customizations.
 
-If you downloaded a new ZIP, generate scripts first (see Step 1 above), then:
+After a `git pull`, `init.sh` regenerates its own stale scripts (with `java` on the path). If you downloaded a new ZIP, generate scripts first (see Step 1 above). Then:
 
 ```bash
 # Check what would change (dry run)
-bash /path/to/drom-flow/init.sh.txt --check /path/to/my-project
+bash /path/to/drom-flow/init.sh --check /path/to/my-project
 
 # Apply the update
-bash /path/to/drom-flow/init.sh.txt --update /path/to/my-project
+bash /path/to/drom-flow/init.sh --update /path/to/my-project
 ```
 
 `--update` overwrites drom-flow managed files (hooks, skills, workflows, settings) but **never touches** your project-specific files:

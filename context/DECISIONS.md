@@ -86,3 +86,16 @@ a change forces a full rebuild.
 **Why.** Found during development: editing an extractor without bumping `ENGINE_VERSION` left a
 graph built by the old parser in service, and every measurement taken against it was wrong. A
 version constant depends on a human remembering; a fingerprint does not.
+
+## 2026-09-29 — Scripts live as markdown code blocks, not `*.sh.txt`
+
+**Decision.** Every script, `init.sh` and the `template/` copies included, is a fenced block
+under a `## <path>` heading in `script-instructions/*.md`. `java scripts/GenerateScripts.java`
+writes them (`--check`, `--adopt`); git tracks no script-shaped file. Same scheme as code-helper
+and reladynamo. `SCRIPTS.md` is gone — it had drifted from the `.sh.txt` sources it mirrored.
+
+**Why.** Corporate policy and ZIP filters object to executable-looking files, and `.sh.txt` is
+still one. A heading may name several paths, so a maintainer script and its shipped twin in
+`template/scripts/` are one block and cannot drift. `init.sh` regenerates stale scripts itself
+(markdown newer than its stamp), re-execing if it rewrote itself, and refuses to install when the
+template scripts were never generated.

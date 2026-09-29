@@ -14,11 +14,11 @@ No MCP servers. No npm packages. No Node.js. Markdown and bash.
 ## Install
 
 ```bash
-# once, after download (scripts ship as text so ZIPs stay firewall-friendly)
-claude "Read start-here.md and follow the setup instructions"
+# once, after download (scripts ship as markdown so ZIPs stay firewall-friendly)
+java scripts/GenerateScripts.java
 
 # then, from your project root
-bash /path/to/drom-flow/init.sh.txt
+bash /path/to/drom-flow/init.sh
 ```
 
 Update later with `init.sh --update .`, remove with `init.sh --uninstall .`. Your `CLAUDE.md`,

@@ -217,14 +217,14 @@ Full guidance in `.claude/docs/df-research.md`.
 
 ## Updating drom-flow
 
-**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first by running `claude "Read start-here.md and follow the setup instructions"` in the drom-flow directory.
+**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first: `(cd "$DROM_FLOW_HOME" && java scripts/GenerateScripts.java)`. After a `git pull`, `init.sh` regenerates stale scripts itself.
 
 When the user asks to update drom-flow (e.g., "update to latest drom-flow", "update drom-flow"):
 
 1. **Find the drom-flow source** — read `.claude/.state/drom-flow.conf` to get `DROM_FLOW_HOME`
 2. **Pull latest** — run `git -C "$DROM_FLOW_HOME" pull` to fetch the newest version
-3. **Preview changes** — run `bash "$DROM_FLOW_HOME/init.sh.txt" --check .` and show the user what would change
-4. **Apply the update** — run `bash "$DROM_FLOW_HOME/init.sh.txt" --update .`
+3. **Preview changes** — run `bash "$DROM_FLOW_HOME/init.sh" --check .` and show the user what would change
+4. **Apply the update** — run `bash "$DROM_FLOW_HOME/init.sh" --update .`
 
 ```bash
 # Read the saved drom-flow location
@@ -234,22 +234,22 @@ source .claude/.state/drom-flow.conf
 git -C "$DROM_FLOW_HOME" pull
 
 # Check what would change (dry run)
-bash "$DROM_FLOW_HOME/init.sh.txt" --check .
+bash "$DROM_FLOW_HOME/init.sh" --check .
 
 # Apply the update
-bash "$DROM_FLOW_HOME/init.sh.txt" --update .
+bash "$DROM_FLOW_HOME/init.sh" --update .
 ```
 
 `--update` overwrites drom-flow managed files (hooks, skills, workflows, settings) but **never touches** project-specific files: `CLAUDE.md`, `context/MEMORY.md`, `context/DECISIONS.md`, `context/CONVENTIONS.md`, `scripts/orchestrate.sh`. Plans in `drom-plans/` and reports are also preserved.
 
 ## Uninstalling drom-flow
 
-**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first by running `claude "Read start-here.md and follow the setup instructions"` in the drom-flow directory.
+**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first: `(cd "$DROM_FLOW_HOME" && java scripts/GenerateScripts.java)`.
 
 When the user asks to uninstall drom-flow:
 
 1. **Find the drom-flow source** — read `.claude/.state/drom-flow.conf` to get `DROM_FLOW_HOME`
-2. **Preview** — run `bash "$DROM_FLOW_HOME/init.sh.txt" --uninstall-check .`
-3. **Uninstall** — run `bash "$DROM_FLOW_HOME/init.sh.txt" --uninstall .`
+2. **Preview** — run `bash "$DROM_FLOW_HOME/init.sh" --uninstall-check .`
+3. **Uninstall** — run `bash "$DROM_FLOW_HOME/init.sh" --uninstall .`
 
 `--uninstall` removes all drom-flow managed files (hooks, skills, workflows, settings, VERSION) and cleans up empty directories and gitignore entries. It **never removes** user-owned files: `CLAUDE.md`, `context/MEMORY.md`, `context/DECISIONS.md`, `context/CONVENTIONS.md`, `scripts/orchestrate.sh`, or any plans in `drom-plans/`.

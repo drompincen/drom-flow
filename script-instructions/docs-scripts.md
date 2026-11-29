@@ -31,7 +31,7 @@ def fm(p):
 
 GROUPS=[('Engineering',['planner','implementer','reviewer','debugger','refactorer','architect','orchestrator','api-expert','ascii-architect']),
         ('Grok & research',['grok-fleet','df-research']),
-        ('Web quality',['intuitive-ui','web-quality-audit','accessibility','seo','performance','core-web-vitals','best-practices']),
+        ('Web quality',['intuitive-ui','journey-runbooks','web-quality-audit','accessibility','seo','performance','core-web-vitals','best-practices']),
         ('Product management',['discovery-process','problem-statement','jobs-to-be-done','customer-journey-map','user-story-mapping','epic-breakdown-advisor','user-story','user-story-splitting','prd-development','roadmap-planning','prioritization-advisor']),
         ('JavaDucker (optional)',['add-javaducker','remove-javaducker'])]
 

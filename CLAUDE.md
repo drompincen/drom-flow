@@ -117,6 +117,7 @@ Use these agent profiles when the task calls for a specialized role:
 - `/orchestrator` — Design and run closed-loop pipelines
 - `/ascii-architect` — Convert thoughts, architectures, and processes into ASCII art diagrams
 - `/intuitive-ui` — Review, repair, and create UIs using task clarity, design-system consistency, and evidence-based usability checks
+- `/journey-runbooks` — Derive user journeys, document each as a markdown runbook, and generate its Playwright test from that markdown (no committed test scripts)
 - `/api-expert` — Contract-first REST API design and implementation (OpenAPI 3.1, Spring Boot, security, rate limiting)
 - `/reladomo-expert` — Reladomo object model XML, bitemporal row-set semantics, finder API, transactions, and the persistence SPI
 - `/ddb-expert` — DynamoDB from the Java runtime side: AWS SDK v2 clients, batch and transaction limits, pagination, type mapping, DynamoDB Local

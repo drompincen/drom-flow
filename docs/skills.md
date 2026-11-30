@@ -5,7 +5,7 @@ nav_order: 4
 
 # Skills
 
-**38 skills.** Invoke with `/<name>`. Generated from skill frontmatter — this page cannot drift.
+**39 skills.** Invoke with `/<name>`. Generated from skill frontmatter — this page cannot drift.
 
 ## Engineering
 
@@ -33,6 +33,7 @@ nav_order: 4
 | Skill | Ships to host projects | What it does |
 |---|---|---|
 | `/intuitive-ui` | yes | "Evaluate, repair, and create intuitive user interfaces from screenshots (PNG/SVG), HTML/CSS, or JS/React code. Use for UI critiques, usability reviews, confusing flows, visual hierarchy, design-system consistency, and building or improving screens. Produces evidence-based findings and implements requested fixes with responsive and interaction checks. Use broader accessibility or performance audits when those are the sole task." |
+| `/journey-runbooks` | yes | Derive a project's user journeys from its code, docs and running UI, write each one as a markdown runbook a person can follow by hand, and generate its Playwright test from that same markdown. Use whenever work asks for user journeys, end-to-end or Playwright tests, smoke tests, user procedures or runbooks, or checks that a flow still works. |
 | `/web-quality-audit` | yes | Comprehensive web quality audit covering performance, accessibility, SEO, and best practices. Use when asked to "audit my site", "review web quality", "run lighthouse audit", "check page quality", or "optimize my website". |
 | `/accessibility` | yes | Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to "improve accessibility", "a11y audit", "WCAG compliance", "screen reader support", "keyboard navigation", or "make accessible". |
 | `/seo` | yes | Optimize for search engine visibility and ranking. Use when asked to "improve SEO", "optimize for search", "fix meta tags", "add structured data", "sitemap optimization", or "search engine optimization". |

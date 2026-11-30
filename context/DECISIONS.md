@@ -99,3 +99,15 @@ still one. A heading may name several paths, so a maintainer script and its ship
 `template/scripts/` are one block and cannot drift. `init.sh` regenerates stale scripts itself
 (markdown newer than its stamp), re-execing if it rewrote itself, and refuses to install when the
 template scripts were never generated.
+
+## 2026-11-29 — User journeys are markdown runbooks; their Playwright specs are generated
+
+**Decision.** The `/journey-runbooks` skill keeps each user journey as one markdown file under
+`docs/journeys/` in the host project: the procedure a person follows, its troubleshooting table, and
+the Playwright spec as a fenced block under a `## tests/journeys/<id>.spec.ts` heading. Specs and
+`playwright.config.ts` are generated from the markdown and gitignored, the same rule as drom-flow's
+own scripts. Runbook steps carry stable IDs that must match the `test.step` titles.
+
+**Why.** A test kept apart from the procedure people read drifts from it. With one source, a renamed
+button fails the test at the runbook step it belongs to, and the step-ID check catches a runbook
+edited without its spec.

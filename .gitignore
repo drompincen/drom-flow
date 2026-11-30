@@ -7,12 +7,18 @@
 *.jpg
 *.jpeg
 *.gif
-# No scripts in git. They live as code blocks in script-instructions/*.md and are generated locally
-# with `java scripts/GenerateScripts.java` (see start-here.md); the generated files are build output.
+# No scripts and no code in git. They live as code blocks in script-instructions/*.md and are
+# generated locally (see start-here.md); the generated files are build output.
 *.sh
 *.bat
 *.cmd
 *.ps1
+*.java
+*.py
+*.ts
+*.js
+*.gradle
+*.kts
 .claude/df/repo-intel/run
 template/.claude/df/repo-intel/run
 setup-backup/

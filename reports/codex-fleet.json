@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "generated": "2026-08-11T07:13:35",
+  "generated": "2026-11-29T18:34:37",
   "passed": 8,
   "skipped": 0,
   "total": 8,
@@ -23,12 +23,12 @@
     {
       "id": "text_at_rest",
       "status": "PASS",
-      "detail": "ships as .sh.txt, install materialises an executable .sh, no .txt in the host"
+      "detail": "stored as a markdown block, untracked as a script, install lays down an executable .sh"
     },
     {
       "id": "live_fanout",
       "status": "PASS",
-      "detail": "2 agents completed in 8s; collect --brief returned both verdicts"
+      "detail": "2 agents completed in 6s; collect --brief returned both verdicts"
     },
     {
       "id": "sandbox",

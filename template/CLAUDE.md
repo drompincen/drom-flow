@@ -218,7 +218,7 @@ Full guidance in `.claude/docs/df-research.md`.
 
 ## Updating drom-flow
 
-**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first: `(cd "$DROM_FLOW_HOME" && java scripts/GenerateScripts.java)`. After a `git pull`, `init.sh` regenerates stale scripts itself.
+**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first: `(cd "$DROM_FLOW_HOME" && java scripts/GenerateScripts.java)`, or on a fresh download (no generator yet) the awk command in its `start-here.md`. After a `git pull`, `init.sh` regenerates stale scripts itself.
 
 When the user asks to update drom-flow (e.g., "update to latest drom-flow", "update drom-flow"):
 
@@ -245,7 +245,7 @@ bash "$DROM_FLOW_HOME/init.sh" --update .
 
 ## Uninstalling drom-flow
 
-**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first: `(cd "$DROM_FLOW_HOME" && java scripts/GenerateScripts.java)`.
+**Prerequisite:** If the drom-flow source directory does not contain `init.sh` (e.g., after downloading a new ZIP), generate scripts first: `(cd "$DROM_FLOW_HOME" && java scripts/GenerateScripts.java)`, or on a fresh download (no generator yet) the awk command in its `start-here.md`.
 
 When the user asks to uninstall drom-flow:
 

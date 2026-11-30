@@ -14,7 +14,8 @@ No MCP servers. No npm packages. No Node.js. Markdown and bash.
 ## Install
 
 ```bash
-# once, after download (scripts ship as markdown so ZIPs stay firewall-friendly)
+# once, after download (scripts and code ship as markdown so ZIPs stay firewall-friendly):
+# run the awk command in start-here.md, then later regenerate with
 java scripts/GenerateScripts.java
 
 # then, from your project root

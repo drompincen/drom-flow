@@ -172,3 +172,9 @@ prefers a cached `javac` compile), state under `.claude/.state/repo-intel/`, inv
 - Edit hook 20 ms, no JVM. Warm query ~250 ms in-engine. 12/12 release gates.
 - Skill adoption judged by 5 independent grok agents on 12 unlabelled tasks: 30/30 complex used
   it, 30/30 trivial did not.
+
+## No code in git (2026-11-29)
+
+- Moved all 69 tracked code files (generator, repo-intel engine, Python helpers, code fixtures) into
+  `script-instructions/*.md`; `.gitignore` now blocks code extensions. Fresh-clone round trip: awk
+  bootstrap then Java generator, 128 files, all byte-identical, clone stays clean.

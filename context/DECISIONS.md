@@ -111,3 +111,18 @@ own scripts. Runbook steps carry stable IDs that must match the `test.step` titl
 **Why.** A test kept apart from the procedure people read drifts from it. With one source, a renamed
 button fails the test at the runbook step it belongs to, and the step-ID check catches a runbook
 edited without its spec.
+
+## 2026-11-29 — No code in git either: Java, Python and fixtures are markdown blocks too
+
+**Decision.** The markdown-only rule now covers source code as well as scripts. The generator
+(`generator.md`), the repo-intel engine (`repo-intel-*.md`, grouped by subsystem, each file under
+about 500 lines), the Python helpers (`maintainer-python.md`, `skill-assets.md`) and the Java,
+Python, TS/JS and Gradle test fixtures (`test-fixture-*.md`) are fenced blocks under `## <path>`
+headings. `.gitignore` blocks `*.java *.py *.ts *.js *.gradle *.kts`. The generator accepts those
+extensions but sets the executable bit only on scripts.
+
+**Why.** The original `no-scripts` branch (v0.4.0) kept the repo to markdown and config, and that is
+what made ZIP downloads reliable behind corporate filters; the later scheme still tracked 69 code
+files. Because the generator is itself a block, a fresh download bootstraps with the awk command in
+`start-here.md` (or Claude following it), and `java scripts/GenerateScripts.java` takes over from
+there. All 69 moved files regenerate byte-identically via awk and via Java.

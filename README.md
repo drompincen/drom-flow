@@ -41,15 +41,15 @@ In a QA pipeline for BPMN process diagrams, drom-flow's closed-loop workflow too
 
 ## Install
 
-The repository ships **no scripts**: every one, `init.sh` included, lives as a code block in `script-instructions/*.md`, so ZIP downloads and corporate mail/proxy filters cannot strip them. The runnable files are generated locally and gitignored.
+The repository ships **no scripts and no code**: every script and source file, `init.sh` and the Java engine included, lives as a code block in `script-instructions/*.md`, so ZIP downloads and corporate mail/proxy filters cannot strip them. The runnable files are generated locally and gitignored.
 
 ### Step 1: Generate scripts (required once after download)
+
+Run the awk command in `start-here.md` once, or `claude "Read start-here.md and follow the setup instructions"`. That also writes the generator, so afterwards it is:
 
 ```bash
 java scripts/GenerateScripts.java
 ```
-
-No JDK? See `start-here.md` for the awk alternative, or run `claude "Read start-here.md and follow the setup instructions"`.
 
 ### Step 2: Install into your project
 

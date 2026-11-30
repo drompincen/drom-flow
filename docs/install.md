@@ -8,17 +8,12 @@ nav_order: 9
 ## Why scripts ship as markdown
 
 GitHub routes ZIP downloads through `codeload.github.com` when a repo contains `.sh` files, which some
-corporate firewalls block. So the repository tracks **no scripts**: every one, `init.sh` included,
-is a code block in
+corporate firewalls block. So the repository tracks **no scripts and no code**: every script and source file, `init.sh`
+and the generator included, is a code block in
 [`script-instructions/*.md`](https://github.com/drompincen/drom-flow/tree/main/script-instructions),
-and `*.sh` is gitignored. Generate them once:
-
-```bash
-java scripts/GenerateScripts.java
-```
-
-No JDK? [`start-here.md`](https://github.com/drompincen/drom-flow/blob/main/start-here.md) has an awk
-alternative. After a `git pull`, `init.sh` regenerates stale scripts itself when `java` is available.
+and the generated files are gitignored. Generate them once with the awk command in
+[`start-here.md`](https://github.com/drompincen/drom-flow/blob/main/start-here.md); after that,
+`java scripts/GenerateScripts.java` keeps them current. After a `git pull`, `init.sh` regenerates stale scripts itself when `java` is available.
 
 ## Install / update / uninstall
 
